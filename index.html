@@ -1,477 +1,382 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>AI StudyMate - Smart Study Assistant</title>
-
     <link rel="stylesheet" href="style.css">
+    <!-- marked.js for Markdown rendering in chat -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
-
 <body>
 
-    <!-- Main Dashboard Layout -->
-    <div class="dashboard">
+<!-- Toast notification container -->
+<div id="toastContainer" class="toast-container"></div>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+<div class="dashboard">
 
-            <div class="logo">
-                <h2>🎓 StudyMate</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <h2>🎓 StudyMate</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard"  class="nav-link active" data-section="dashboard">🏠 Dashboard</a>
+            <a href="#chatbot"    class="nav-link" data-section="chatbot">🤖 AI Chatbot</a>
+            <a href="#notes"      class="nav-link" data-section="notes">📝 My Notes</a>
+            <a href="#summarizer" class="nav-link" data-section="summarizer">📄 Summarizer</a>
+            <a href="#quiz"       class="nav-link" data-section="quiz">🧠 Quiz Generator</a>
+            <a href="#planner"    class="nav-link" data-section="planner">📅 Study Planner</a>
+            <a href="#progress"   class="nav-link" data-section="progress">📊 Progress</a>
+            <a href="#pdf"        class="nav-link" data-section="pdf">📚 PDF Assistant</a>
+        </nav>
+        <div class="sidebar-footer">
+            <p id="sidebarUserName">AI StudyMate v2.0</p>
+            <button id="logoutBtn" class="logout-btn" style="display:none">🚪 Logout</button>
+            <p>Learn Smarter 🚀</p>
+        </div>
+    </aside>
+
+    <!-- Mobile menu toggle -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome back! Ready to learn something new?</p>
             </div>
-
-            <nav class="sidebar-nav">
-
-                <a href="#dashboard">🏠 Dashboard</a>
-
-                <a href="#chatbot">🤖 AI Chatbot</a>
-
-                <a href="#notes">📝 Notes Summarizer</a>
-
-                <a href="#quiz">🧠 Quiz Generator</a>
-
-                <a href="#planner">📅 Study Planner</a>
-
-                <a href="#progress">📊 Progress Tracker</a>
-
-                <a href="#pdf">📚 PDF Assistant</a>
-
-            </nav>
-
-            <div class="sidebar-footer">
-                <p>AI StudyMate v1.0</p>
-                <p>Learn Smarter 🚀</p>
+            <div class="topbar-right">
+                <div class="profile" id="profileBadge">👨‍🎓 Student</div>
             </div>
-
-        </aside>
-
-
-        <!-- Main Content -->
-        <main class="main-content" id="dashboard">
-
-            <!-- Top Navigation -->
-            <header class="topbar">
-
-                <div>
-                    <h1>Dashboard</h1>
-                    <p>Welcome back! Ready to learn something new?</p>
-                </div>
-
-                <div class="profile">
-                    <span>👨‍🎓 Student</span>
-                </div>
-
-            </header>
+        </header>
 
 
-            <!-- Welcome Section -->
+        <!-- ===================== DASHBOARD ===================== -->
+        <section id="section-dashboard">
+
             <section class="welcome-section">
-
                 <div>
-                    <h2>Welcome to AI StudyMate!</h2>
-
-                    <p>
-                        Your personal AI-powered learning assistant.
-                        Learn, practice, and track your progress
-                        in one place.
-                    </p>
+                    <h2>Welcome to AI StudyMate! 🎓</h2>
+                    <p>Your personal AI-powered learning assistant. Learn, practice, and track your progress in one place.</p>
                 </div>
-
-                <div class="welcome-icon">
-                    🎯
-                </div>
-
+                <div class="welcome-icon">🎯</div>
             </section>
 
-
-            <!-- Dashboard Statistics -->
             <section class="stats-container">
-
                 <div class="stat-card">
-                    <h3>Study Hours</h3>
-                    <h2 id="studyHours">0 hrs</h2>
-                    <p>Total learning time</p>
+                    <h3>📝 Total Notes</h3>
+                    <h2 id="statNotesCount">0</h2>
+                    <p>Notes saved</p>
                 </div>
-
                 <div class="stat-card">
-                    <h3>Quizzes Completed</h3>
-                    <h2 id="quizCount">0</h2>
+                    <h3>🧠 Quizzes Done</h3>
+                    <h2 id="statQuizCount">0</h2>
                     <p>Practice sessions</p>
                 </div>
-
                 <div class="stat-card">
-                    <h3>Average Score</h3>
-                    <h2 id="averageScore">0%</h2>
-                    <p>Your quiz performance</p>
+                    <h3>⭐ Avg Score</h3>
+                    <h2 id="statAvgScore">0%</h2>
+                    <p>Quiz performance</p>
                 </div>
-
+                <div class="stat-card">
+                    <h3>✅ Tasks Done</h3>
+                    <h2 id="statTasksDone">0</h2>
+                    <p>Study tasks completed</p>
+                </div>
             </section>
 
-
-            <!-- Available Tools -->
-            <section class="tools-section" id="tools">
-
+            <section class="tools-section">
                 <h2>Your Study Tools</h2>
-
                 <div class="tools-grid">
-
-                    <a href="#chatbot" class="tool-card">
-                        <span>🤖</span>
-                        <h3>AI Chatbot</h3>
-                        <p>Ask questions and understand concepts.</p>
+                    <a href="#chatbot" class="tool-card nav-link" data-section="chatbot">
+                        <span>🤖</span><h3>AI Chatbot</h3><p>Ask questions and understand concepts.</p>
                     </a>
-
-                    <a href="#notes" class="tool-card">
-                        <span>📝</span>
-                        <h3>Notes Summarizer</h3>
-                        <p>Convert lengthy notes into summaries.</p>
+                    <a href="#notes" class="tool-card nav-link" data-section="notes">
+                        <span>📝</span><h3>My Notes</h3><p>Create and manage your study notes.</p>
                     </a>
-
-                    <a href="#quiz" class="tool-card">
-                        <span>🧠</span>
-                        <h3>Quiz Generator</h3>
-                        <p>Practice with interactive questions.</p>
+                    <a href="#summarizer" class="tool-card nav-link" data-section="summarizer">
+                        <span>📄</span><h3>Summarizer</h3><p>Convert long notes into concise summaries.</p>
                     </a>
-
-                    <a href="#planner" class="tool-card">
-                        <span>📅</span>
-                        <h3>Study Planner</h3>
-                        <p>Organize your daily study schedule.</p>
+                    <a href="#quiz" class="tool-card nav-link" data-section="quiz">
+                        <span>🧠</span><h3>Quiz Generator</h3><p>Practice with AI-powered quizzes.</p>
                     </a>
-
-                    <a href="#progress" class="tool-card">
-                        <span>📊</span>
-                        <h3>Progress Tracker</h3>
-                        <p>Monitor your learning performance.</p>
+                    <a href="#planner" class="tool-card nav-link" data-section="planner">
+                        <span>📅</span><h3>Study Planner</h3><p>Organize your daily study schedule.</p>
                     </a>
-
-                    <a href="#pdf" class="tool-card">
-                        <span>📚</span>
-                        <h3>PDF Assistant</h3>
-                        <p>Ask questions from your PDF notes.</p>
+                    <a href="#pdf" class="tool-card nav-link" data-section="pdf">
+                        <span>📚</span><h3>PDF Assistant</h3><p>Ask questions from your PDF notes.</p>
                     </a>
-
                 </div>
-
             </section>
 
+        </section>
 
-            <!-- 1. AI Chatbot -->
-            <section class="chatbot" id="chatbot">
 
-                <div class="chat-header">
-
-                    <div>
-                        <h2>🤖 StudyMate AI</h2>
-                        <p>Your personal study assistant</p>
-                    </div>
-
-                    <span class="chat-status">Demo mode</span>
-
+        <!-- ===================== CHATBOT ===================== -->
+        <section class="feature-section hidden" id="section-chatbot">
+            <div class="section-header">
+                <div>
+                    <h2>🤖 StudyMate AI</h2>
+                    <p>Your personal AI academic tutor — ask anything!</p>
                 </div>
-
-                <div class="chat-messages" id="chatMessages">
-
-                    <div class="message bot-message">
-                        Hi! I'm StudyMate. Ask me a study question
-                        or tell me what topic you're learning.
-                    </div>
-
+                <div class="header-actions">
+                    <span class="chat-status" id="chatStatus">AI Ready</span>
+                    <button id="clearChatBtn" class="btn-secondary">🗑️ Clear Chat</button>
                 </div>
+            </div>
 
-                <form class="chat-form" id="chatForm">
-
-                    <input
-                        type="text"
-                        id="chatInput"
-                        placeholder="Ask a study question..."
-                        autocomplete="off"
-                        aria-label="Enter your study question"
-                    >
-
-                    <button type="submit" id="sendButton">
-                        Send
-                    </button>
-
-                </form>
-
-            </section>
-
-
-            <!-- 2. Notes Summarizer -->
-            <section class="notes-summarizer" id="notes">
-
-                <div class="notes-header">
-
-                    <h2>📝 Notes Summarizer</h2>
-
-                    <p>
-                        Turn your long notes into a shorter revision guide.
-                    </p>
-
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="msg-content">Hi! I'm StudyMate AI 🎓 Ask me any academic question — I'll explain it clearly with examples!</div>
                 </div>
+            </div>
 
-                <textarea
-                    id="notesInput"
-                    placeholder="Paste your study notes here..."
-                    rows="8"
-                ></textarea>
+            <form class="chat-form" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Ask a study question..." autocomplete="off">
+                <button type="submit" id="sendButton">Send ➤</button>
+            </form>
+        </section>
 
-                <button id="summarizeButton" type="button">
-                    Summarize Notes
-                </button>
 
-                <div class="summary-result" id="summaryResult">
-
-                    <h3>Your Summary</h3>
-
-                    <p id="summaryText">
-                        Your summary will appear here.
-                    </p>
-
+        <!-- ===================== NOTES MANAGEMENT ===================== -->
+        <section class="feature-section hidden" id="section-notes">
+            <div class="section-header">
+                <div>
+                    <h2>📝 My Notes</h2>
+                    <p>Create, edit and search your study notes.</p>
                 </div>
+                <button id="newNoteBtn" class="btn-primary">+ New Note</button>
+            </div>
 
-            </section>
+            <!-- Search & Filter -->
+            <div class="notes-toolbar">
+                <input type="text" id="notesSearch" placeholder="🔍 Search notes..." class="search-input">
+                <select id="notesSubjectFilter" class="subject-select">
+                    <option value="">All Subjects</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="History">History</option>
+                    <option value="English">English</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Note Editor (hidden by default) -->
+            <div class="note-editor hidden" id="noteEditor">
+                <h3 id="editorTitle">New Note</h3>
+                <input type="text" id="noteTitle" placeholder="Note title..." class="note-title-input">
+                <select id="noteSubject" class="subject-select">
+                    <option value="">Select subject...</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="History">History</option>
+                    <option value="English">English</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Other">Other</option>
+                </select>
+                <textarea id="noteContent" placeholder="Write your note here..." rows="8"></textarea>
+                <div class="editor-actions">
+                    <button id="saveNoteBtn" class="btn-primary">💾 Save Note</button>
+                    <button id="cancelNoteBtn" class="btn-secondary">Cancel</button>
+                </div>
+                <input type="hidden" id="editingNoteId" value="">
+            </div>
+
+            <!-- Notes List -->
+            <div class="notes-grid" id="notesGrid">
+                <div class="empty-state">
+                    <p>📝</p>
+                    <p>No notes yet. Click <strong>+ New Note</strong> to create your first note!</p>
+                </div>
+            </div>
+        </section>
 
 
-            <!-- 3. Quiz Generator -->
-            <section class="quiz-generator" id="quiz">
+        <!-- ===================== SUMMARIZER ===================== -->
+        <section class="feature-section hidden" id="section-summarizer">
+            <div class="section-header">
+                <div>
+                    <h2>📄 Notes Summarizer</h2>
+                    <p>Turn your long notes into a shorter revision guide using AI.</p>
+                </div>
+            </div>
 
-                <div class="quiz-header">
+            <textarea id="notesInput" placeholder="Paste your study notes here..." rows="10"></textarea>
+            <button id="summarizeButton" type="button" class="btn-primary btn-large">✨ Summarize with AI</button>
 
+            <div class="result-box hidden" id="summaryResult">
+                <div class="result-header">
+                    <h3>📋 Your AI Summary</h3>
+                    <button id="copySummaryBtn" class="btn-secondary btn-small">📋 Copy</button>
+                </div>
+                <div id="summaryText" class="result-content"></div>
+            </div>
+        </section>
+
+
+        <!-- ===================== QUIZ GENERATOR ===================== -->
+        <section class="feature-section hidden" id="section-quiz">
+            <div class="section-header">
+                <div>
                     <h2>🧠 Quiz Generator</h2>
-
-                    <p>
-                        Test your knowledge with interactive quizzes.
-                    </p>
-
+                    <p>AI-powered quizzes on any topic.</p>
                 </div>
+            </div>
 
-                <div class="quiz-input">
-
-                    <input
-                        type="text"
-                        id="quizTopic"
-                        placeholder="Enter a topic (e.g. HTML)"
-                    >
-
-                    <button id="generateQuiz" type="button">
-                        Generate Quiz
-                    </button>
-
+            <!-- Quiz Setup -->
+            <div class="quiz-setup" id="quizSetup">
+                <div class="quiz-controls">
+                    <input type="text" id="quizTopic" placeholder="Enter a topic (e.g. Photosynthesis, Python, World War 2)">
+                    <select id="quizDifficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    <select id="quizCount">
+                        <option value="3">3 Questions</option>
+                        <option value="5" selected>5 Questions</option>
+                        <option value="7">7 Questions</option>
+                        <option value="10">10 Questions</option>
+                    </select>
+                    <button id="generateQuiz" type="button" class="btn-primary">⚡ Generate Quiz</button>
                 </div>
+            </div>
 
-                <div id="quizContainer">
-
-                    <p class="quiz-placeholder">
-                        Your questions will appear here.
-                    </p>
-
-                </div>
-
-                <div id="quizScore"></div>
-
-            </section>
+            <div id="quizContainer"></div>
+            <div id="quizScore"></div>
+        </section>
 
 
-            <!-- 4. Study Planner -->
-            <section class="study-planner" id="planner">
-
-                <div class="planner-header">
-
+        <!-- ===================== STUDY PLANNER ===================== -->
+        <section class="feature-section hidden" id="section-planner">
+            <div class="section-header">
+                <div>
                     <h2>📅 Study Planner</h2>
-
-                    <p>
-                        Organize your study tasks and manage your time.
-                    </p>
-
+                    <p>Organize your study tasks and manage your time.</p>
                 </div>
+            </div>
 
-                <form id="plannerForm" class="planner-form">
+            <form id="plannerForm" class="planner-form">
+                <input type="text"  id="taskInput" placeholder="Study task or subject..." required>
+                <input type="date"  id="taskDate" required>
+                <input type="time"  id="taskTime" required>
+                <button type="submit" class="btn-primary">+ Add Task</button>
+            </form>
 
-                    <input
-                        type="text"
-                        id="taskInput"
-                        placeholder="Enter subject or study task..."
-                        required
-                    >
-
-                    <input
-                        type="date"
-                        id="taskDate"
-                        required
-                    >
-
-                    <input
-                        type="time"
-                        id="taskTime"
-                        required
-                    >
-
-                    <button type="submit">
-                        Add Task
-                    </button>
-
-                </form>
-
-                <div class="planner-list">
-
-                    <h3>Your Study Tasks</h3>
-
-                    <div id="taskList">
-
-                        <p class="planner-placeholder">
-                            Your study tasks will appear here.
-                        </p>
-
-                    </div>
-
+            <div class="planner-list">
+                <div class="planner-tabs">
+                    <button class="planner-tab active" data-filter="all">All</button>
+                    <button class="planner-tab" data-filter="pending">Pending</button>
+                    <button class="planner-tab" data-filter="completed">Completed</button>
                 </div>
+                <div id="taskList">
+                    <div class="empty-state"><p>📅</p><p>No tasks yet. Add your first study task above!</p></div>
+                </div>
+            </div>
+        </section>
 
-            </section>
 
-
-            <!-- 5. Progress Tracker -->
-            <section class="progress-tracker" id="progress">
-
-                <div class="progress-header">
-
+        <!-- ===================== PROGRESS TRACKER ===================== -->
+        <section class="feature-section hidden" id="section-progress">
+            <div class="section-header">
+                <div>
                     <h2>📊 Progress Tracker</h2>
-
-                    <p>
-                        Monitor your learning activities and performance.
-                    </p>
-
+                    <p>Monitor your learning activities and performance.</p>
                 </div>
+                <button id="refreshProgress" class="btn-secondary">🔄 Refresh</button>
+            </div>
 
-                <div class="progress-cards">
-
-                    <div class="progress-card">
-
-                        <h3>Completed Tasks</h3>
-
-                        <h2 id="completedTasks">0</h2>
-
-                    </div>
-
-                    <div class="progress-card">
-
-                        <h3>Pending Tasks</h3>
-
-                        <h2 id="pendingTasks">0</h2>
-
-                    </div>
-
-                    <div class="progress-card">
-
-                        <h3>Quiz Performance</h3>
-
-                        <h2 id="progressQuizScore">0%</h2>
-
-                    </div>
-
+            <div class="progress-cards">
+                <div class="progress-card">
+                    <div class="progress-card-icon">✅</div>
+                    <h3>Completed Tasks</h3>
+                    <h2 id="completedTasks">0</h2>
                 </div>
-
-                <div class="progress-bar-container">
-
-                    <h3>Overall Task Completion</h3>
-
-                    <div class="progress-bar">
-
-                        <div
-                            class="progress-fill"
-                            id="progressFill"
-                        ></div>
-
-                    </div>
-
-                    <p id="progressPercentage">0% Completed</p>
-
+                <div class="progress-card">
+                    <div class="progress-card-icon">⏳</div>
+                    <h3>Pending Tasks</h3>
+                    <h2 id="pendingTasks">0</h2>
                 </div>
-
-            </section>
-
-
-            <!-- 6. PDF Question Answering -->
-            <section class="pdf-assistant" id="pdf">
-
-                <div class="pdf-header">
-
-                    <h2>📚 PDF Question Answering</h2>
-
-                    <p>
-                        Upload your study PDF and ask questions
-                        based on its content.
-                    </p>
-
+                <div class="progress-card">
+                    <div class="progress-card-icon">🧠</div>
+                    <h3>Quizzes Done</h3>
+                    <h2 id="totalQuizzes">0</h2>
                 </div>
-
-                <div class="pdf-upload-area">
-
-                    <label for="pdfInput">
-                        📄 Select your PDF file
-                    </label>
-
-                    <input
-                        type="file"
-                        id="pdfInput"
-                        accept=".pdf,application/pdf"
-                    >
-
-                    <p id="pdfFileName">
-                        No PDF selected.
-                    </p>
-
+                <div class="progress-card">
+                    <div class="progress-card-icon">⭐</div>
+                    <h3>Avg Quiz Score</h3>
+                    <h2 id="progressQuizScore">0%</h2>
                 </div>
-
-                <div class="pdf-question-area">
-
-                    <input
-                        type="text"
-                        id="pdfQuestion"
-                        placeholder="Ask a question about your PDF..."
-                    >
-
-                    <button id="askPdfButton" type="button">
-                        Ask Question
-                    </button>
-
+                <div class="progress-card">
+                    <div class="progress-card-icon">📝</div>
+                    <h3>Notes Saved</h3>
+                    <h2 id="progressNotes">0</h2>
                 </div>
+            </div>
 
-                <div class="pdf-answer-area">
-
-                    <h3>Answer</h3>
-
-                    <p id="pdfAnswer">
-                        Your answer will appear here.
-                    </p>
-
+            <div class="progress-bar-container">
+                <h3>Overall Task Completion</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
                 </div>
-
-            </section>
-
-
-            <!-- Footer -->
-            <footer>
-
-                <p>
-                    © 2026 AI StudyMate.
-                    Built to make learning smarter.
-                </p>
-
-            </footer>
-
-        </main>
-
-    </div>
+                <p id="progressPercentage">0% Completed</p>
+            </div>
+        </section>
 
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+        <!-- ===================== PDF ASSISTANT ===================== -->
+        <section class="feature-section hidden" id="section-pdf">
+            <div class="section-header">
+                <div>
+                    <h2>📚 PDF Assistant</h2>
+                    <p>Upload a study PDF and ask questions about its content.</p>
+                </div>
+            </div>
 
+            <div class="pdf-upload-area" id="pdfDropArea">
+                <p>📄</p>
+                <p>Drag & drop your PDF here, or click to select</p>
+                <label for="pdfInput" class="btn-primary" style="display:inline-block;cursor:pointer;margin-top:12px">
+                    Select PDF File
+                </label>
+                <input type="file" id="pdfInput" accept=".pdf,application/pdf" style="display:none">
+                <p id="pdfFileName" class="pdf-filename">No PDF selected.</p>
+            </div>
+
+            <div class="pdf-question-area">
+                <input type="text" id="pdfQuestion" placeholder="Ask a question about your PDF...">
+                <button id="askPdfButton" type="button" class="btn-primary">Ask AI ➤</button>
+            </div>
+
+            <div class="result-box hidden" id="pdfAnswerBox">
+                <div class="result-header">
+                    <h3>💡 Answer</h3>
+                    <button id="copyAnswerBtn" class="btn-secondary btn-small">📋 Copy</button>
+                </div>
+                <div id="pdfAnswer" class="result-content"></div>
+            </div>
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 AI StudyMate — Learn Smarter. Stay Organized. Achieve More.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
 </body>
-
 </html>
