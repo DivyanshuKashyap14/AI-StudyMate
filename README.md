@@ -210,7 +210,7 @@ To use these features:
 
 ## 👨‍💻 Developed By
 
-**Your Name**
+**Divyanshu Kashyap**
 
 Student Developer | AI & Web Development Enthusiast
 
