@@ -1,121 +1,227 @@
-# ✦ AI StudyMate — Your Personal AI-Powered Study Companion
+# 🎓 AI StudyMate – Your Personal AI-Powered Study Companion
 
-<p align="center">
-  <b>Learn Smarter. Stay Organized. Achieve More.</b>
-</p>
+**AI StudyMate** is an AI-powered smart study assistant designed to make learning easier, smarter, and more productive. It brings multiple study tools together in one platform, helping students organize their learning, understand concepts, generate practice questions, and track their academic progress.
 
-<p align="center">
-  An intelligent study workspace designed to make learning more interactive, organized, and productive.
-</p>
+Built using **HTML, CSS, JavaScript, Python Flask, SQLite, and Google Gemini AI**, AI StudyMate aims to provide students with a personalized and interactive learning experience.
 
 ---
 
-## 🌌 About the Project
-
-Studying isn't just about spending hours with books — it's about learning effectively.
-
-**AI StudyMate** is a smart study assistant designed to help students manage their academic journey in one place. From organizing notes and generating quizzes to planning study sessions and asking academic questions, StudyMate aims to make everyday learning easier and more efficient.
-
-The goal is to combine **Artificial Intelligence, Web Development, and Student Productivity** into one integrated platform.
-
 ## ✨ Key Features
 
-| Feature | Description |
-|---|---|
-| 🤖 AI Chatbot | Ask academic questions and get explanations. |
-| 📝 Notes Management | Create, edit, delete, search, and organize study notes. |
-| 📄 Notes Summarizer | Convert lengthy study material into concise summaries. |
-| 🧠 Quiz Generator | Generate quizzes to test your understanding. |
-| 📅 Study Planner | Organize study tasks, dates, and deadlines. |
-| 📊 Progress Tracker | Monitor completed tasks and quiz performance. |
-| 📚 PDF Assistant | Upload study PDFs and ask questions about their content. |
-| 🔐 Login & Signup | User authentication interface for a personalized workspace. |
+### 🤖 1. AI Chatbot
+- Interact with an AI-powered study assistant.
+- Ask academic questions and get helpful explanations.
+- Get assistance with understanding difficult concepts.
 
-> **Development note:** The current version contains a functional frontend and demo implementations for selected features. Real AI-powered responses, PDF processing, and secure authentication are planned for the backend integration phase.
+### 📝 2. Smart Notes
+- Create and manage study notes.
+- Organize important learning materials.
+- Keep study information accessible in one place.
 
-## 🎨 Interface Preview
+### 📚 3. Notes Summarizer
+- Summarize lengthy study content.
+- Extract important information.
+- Make revision quicker and easier.
 
-- Modern dark-themed interface.
-- Purple and blue gradient design.
-- Responsive dashboard layout.
-- Dedicated sections for different study tools.
-- Simple and student-friendly navigation.
+### 🧠 4. AI Quiz Generator
+- Generate quizzes using AI.
+- Practice concepts and test your knowledge.
+- Improve learning through interactive assessments.
+
+### 📅 5. Study Planner
+- Organize study tasks and activities.
+- Plan your learning schedule.
+- Manage academic tasks more effectively.
+
+### 📊 6. Progress Tracker
+- Monitor your study progress.
+- Track completed tasks and quiz performance.
+- Get an overview of your learning activities.
+
+### 📄 7. PDF Assistant
+- Upload PDF study materials.
+- Ask questions about document content.
+- Understand information from your study documents with AI assistance.
+
+### 🔐 8. User Authentication
+- User registration and login.
+- Personalized user accounts.
+- Secure password hashing.
+
+---
 
 ## 🛠️ Tech Stack
 
-### Current Frontend
-- HTML5
-- CSS3
-- JavaScript
-- Browser Local Storage
+| Technology | Purpose |
+|---|---|
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive UI |
+| JavaScript | Frontend functionality |
+| Python | Backend programming |
+| Flask | Backend framework and API development |
+| SQLite | Database management |
+| Google Gemini AI | AI-powered features |
+| Google Gen AI SDK | Gemini API integration |
+| Git & GitHub | Version control and project hosting |
 
-### Planned Backend & AI Integration
-- Python
-- Flask
-- SQLite
-- AI API integration
-- PDF text extraction and processing
+---
 
 ## 📂 Project Structure
 
 ```text
 AI-StudyMate/
 │
-├── index.html          # Main dashboard
-├── style.css           # Dashboard styling
-├── script.js           # Frontend functionality
+├── index.html
+├── style.css
+├── script.js
+├── auth.js
+├── README.md
+├── .gitignore
 │
-├── auth.html           # Login and signup page
-├── auth.css            # Authentication styling
-├── auth.js             # Authentication demo logic
-│
-└── README.md           # Project documentation
+└── backend/
+    ├── app.py
+    ├── requirements.txt
+    ├── .gitignore
+    ├── .env
+    ├── studymate.db
+    └── venv/
 ```
 
-## 🗺️ Project Roadmap
-
-- [x] Design the dashboard interface.
-- [x] Build the chatbot interface.
-- [x] Create the notes management module.
-- [x] Develop the quiz generator demo.
-- [x] Implement the study planner.
-- [x] Build the progress tracker.
-- [x] Create the login and signup interface.
-- [x] Add the PDF assistant interface.
-- [ ] Develop the Python Flask backend.
-- [ ] Implement secure user authentication.
-- [ ] Connect an AI API to the chatbot.
-- [ ] Implement AI-powered notes summarization.
-- [ ] Add dynamic AI quiz generation.
-- [ ] Implement PDF text extraction and question answering.
-- [ ] Connect SQLite for persistent user data.
-- [ ] Deploy the complete application.
-
-## 🔮 Future Enhancements
-
-- Personalized AI learning recommendations.
-- Smart study schedules based on student performance.
-- Flashcard generation from notes and PDFs.
-- Voice-based interaction with the AI assistant.
-- Learning analytics and detailed performance reports.
-- Multi-user support with secure cloud storage.
-
-## 🎯 Project Objective
-
-The main objective of AI StudyMate is to build an integrated learning environment where students can use intelligent tools to understand concepts, manage academic resources, practice effectively, and track their progress.
-
-This project is also an opportunity to explore the practical integration of **AI models with full-stack web development**.
-
-## 👨‍💻 Developer
-
-**Developed with curiosity, consistency, and a passion for technology.**
-
-AI StudyMate is an ongoing learning project built to explore the possibilities of AI-powered education.
+**Note:** The `.env`, database, and virtual environment files are excluded from the GitHub repository for security and project management purposes.
 
 ---
 
-<p align="center">
-  ✦ <b>AI StudyMate</b> ✦
-  <br>
-  <i>Study smarter, not harder.</i>
-</p>
+## ⚙️ Installation & Setup
+
+Follow these steps to run AI StudyMate on your local machine.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/AI-StudyMate.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd AI-StudyMate
+```
+
+### 3. Set Up the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment.
+
+**Windows PowerShell:**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt:**
+
+```cmd
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Gemini API
+
+Create a `.env` file inside the `backend` directory.
+
+Add your Gemini API configuration:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Replace `your_gemini_api_key` with your own Google Gemini API key.
+
+**Important:** Never upload your `.env` file or expose your API key publicly.
+
+### 6. Run the Backend
+
+From inside the `backend` directory, execute:
+
+```bash
+python app.py
+```
+
+The Flask backend will start on the local address configured in the application.
+
+### 7. Launch the Frontend
+
+Open the root `index.html` file using VS Code Live Server or your preferred local development server.
+
+Make sure the frontend API configuration points to the running Flask backend.
+
+---
+
+## 🔑 API Configuration
+
+AI StudyMate uses the Google Gemini API to power its AI-based functionalities.
+
+To use these features:
+
+1. Obtain a Gemini API key.
+2. Add it to the backend `.env` file.
+3. Configure the Gemini model if required.
+4. Restart the Flask backend.
+
+---
+
+## 🎯 Project Objectives
+
+- Make AI-powered learning tools accessible through one platform.
+- Reduce the time required for studying and revision.
+- Help students understand complex academic concepts.
+- Encourage active learning through AI-generated quizzes.
+- Improve time management with study planning.
+- Help students monitor their learning progress.
+
+---
+
+## 🚀 Future Scope
+
+- Enhanced personalized learning recommendations.
+- More advanced learning analytics.
+- Improved study material organization.
+- Additional AI-powered learning tools.
+- Enhanced user experience and accessibility.
+
+---
+
+## 👨‍💻 Developed By
+
+**Your Name**
+
+Student Developer | AI & Web Development Enthusiast
+
+**Project:** AI StudyMate – Your Personal AI-Powered Study Companion
+
+**Technologies:** Python | Flask | JavaScript | SQLite | Google Gemini AI
+
+---
+
+## ⭐ Support
+
+If you find this project interesting or useful, consider giving this repository a ⭐ on GitHub!
+
+**Learn Smarter. Study Better. Achieve More.** 🎓
